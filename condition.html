@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            margin: 0;
+            background-color:black;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-top: 150px;
+        }
+        .content{
+            width: 300px;
+            height: 200px;
+            background-color: white;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0,0,2 rgba(0,0,0,5);
+        }
+        h2{
+            text-align: center;
+            color:black;
+            font-weight: bold;
+        }
+        input{
+            padding: 10px;
+            width: 80%;
+            margin-left: 20px;
+            text-align: center;
+            border: 2px solid black;
+            border-radius: 10px;
+
+        }
+        button{
+           padding: 10px 20px;
+           background-color:black;
+           color: white;
+           border: none;
+           border-radius: 8px;
+           cursor: pointer;
+           margin-top: 25px;
+           margin-left: 90px;
+
+         }
+         p{
+            text-align: center;
+
+         }
+    </style>
+</head>
+<body>
+    <div class="content">
+        <h2>Grader Checker</h2>
+        <input type="number" id="marks" placeholder="Enter your mark(0-100)">
+        <button onclick="checkGrade()">Check Result</button>
+        <p id="output"></p>
+    </div>
+    <script>
+        function checkGrade(){
+            const marks = parseInt(document.getElementById("marks").value);
+            const output = document.getElementById("output");
+
+            if(marks >=90){
+                output.textContent = "Grade: a+ (Excellent)";
+                output.style.color = "green";
+            }
+            else if(marks >=70){
+                output.textContent = "Grade:A (very good)";
+                output.style.color = "blue";
+            }
+            else if(marks >= 60){
+                output.textContent = "Grade:B+ (Good)";
+                output.style.color = "orange";
+            }
+            else if (marks >= 30){
+                output.textContent = "Grade: F (fail)";
+                output.style.color = "Red";
+            }
+            else{
+                output.textContent= "please enter the vaild number ";
+                output.style.color = "black";
+            }
+        
+        }
+        
+    </script>
+</body>
+</html>
